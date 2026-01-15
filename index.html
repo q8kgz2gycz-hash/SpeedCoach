@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sprint Dashboard</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>SpeedCoach</h1>
+
+<label>Distance:</label>
+<input type="number" id="distance" placeholder="Enter distance">
+
+<select id="unit">
+    <option value="yards">Yards</option>
+    <option value="meters">Meters</option>
+</select>
+
+<br><br>
+<label>Time (seconds):</label>
+<input type="number" id="time" placeholder="Enter time">
+<br><br>
+
+<button onclick="fakeBluetoothPacket()">
+    Simulate Bluetooth Sprint
+</button>
+
+<h3>Presets</h3>
+
+<button onclick="setPreset(40, 'yards')">40 Yard Dash</button>
+<button onclick="setPreset(100, 'meters')">100m</button>
+<button onclick="setPreset(200, 'meters')">200m</button>
+
+<br><br>
+
+<button onclick="calculateSpeed()">Calculate Speed</button>
+
+<h2 id="result"></h2>
+
+<!-- Graph -->
+<canvas id="speedChart" width="80" height="20"></canvas>
+<br></br>
+<button onclick="exportSprintData()">Export Sprint Data</button>
+<button onclick="endSession()">End the session</button>
+<br><br>
+<h3 id="message-display"></h3>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
